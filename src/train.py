@@ -22,9 +22,9 @@ from sklearn.preprocessing import StandardScaler
 
 p = argparse.ArgumentParser()
 p.add_argument("--algorithm", choices=["lr", "rf"], default="lr")
-p.add_argument("--c", type=float, default=1.0)
-p.add_argument("--trees", type=int, default=100)
-p.add_argument("--depth", type=int, default=5)
+p.add_argument("--c", type=float, default=0.1)
+p.add_argument("--trees", type=int, default=200)
+p.add_argument("--depth", type=int, default=4)
 p.add_argument("--register", action="store_true")
 a = p.parse_args()
 
