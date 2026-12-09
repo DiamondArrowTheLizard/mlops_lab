@@ -1,4 +1,5 @@
-<img width="584" height="1140" alt="Screenshot-2026-12-09-23-05-31" src="https://github.com/user-attachments/assets/ddca63ad-4ee8-488b-8324-5bdb80ab3f45" /><img width="495" height="732" alt="Screenshot-2026-12-09-23-05-09" src="https://github.com/user-attachments/assets/e2d6016b-9643-441c-9342-dade306cd72d" />## Работу выполнил: Дементьев А.А. гр. АВТ-313
+# Лабораторная работа 4. MLOps
+## Работу выполнил: Дементьев А.А. гр. АВТ-313
 ## Вариант: №6
 
 # Цель
@@ -233,9 +234,36 @@ $ tree -L 3
 ### Пример запроса
 <img width="584" height="1140" alt="Screenshot-2026-12-09-23-05-31" src="https://github.com/user-attachments/assets/3ec7ec01-c814-4735-bd1a-53bcefdf1f8d" />
 
+### Новый build
+<img width="892" height="788" alt="Screenshot-2026-12-09-23-06-06" src="https://github.com/user-attachments/assets/01ad5401-3d53-44aa-99d5-72834242226e" />
 
+### images
+<img width="812" height="278" alt="Screenshot-2026-12-09-23-06-27" src="https://github.com/user-attachments/assets/3c26bade-da33-4783-bc2c-cea5d969764f" />
 
+### ID
+<img width="812" height="278" alt="Screenshot-2026-12-09-23-06-40" src="https://github.com/user-attachments/assets/2ee50734-000b-48d8-8a4d-4c09d01c8a62" />
 
+### Запуск
+<img width="1174" height="208" alt="Screenshot-2026-12-09-23-07-27" src="https://github.com/user-attachments/assets/2a2139d7-a1c4-4244-8d67-60012e2d5183" />
+
+### Проверка работы
+<img width="1916" height="174" alt="Screenshot-2026-12-09-23-08-04" src="https://github.com/user-attachments/assets/b577e467-1e40-401a-a865-e28f7bf14993" />
+Версия -- 2
+
+## Откат
+
+### Остановка v2 и запуск v1
+<img width="1915" height="310" alt="Screenshot-2026-12-09-23-09-00" src="https://github.com/user-attachments/assets/47b74bbc-7523-4421-b35e-803c9d616913" />
+Версия -- 1
+
+# Итоги
+Идеальные значения val_accuracy = 1.00 и val_f1_macro = 1.00 во всех шести запусках объясняются свойствами датасета Wine: 178 объектов, три хорошо разделимых класса и validation всего из 36 примеров. На такой выборке Logistic Regression и Random Forest почти всегда классифицируют без ошибок, поэтому различия между C и depth не проявляются. Это не ошибка кода и не признак утечки данных — StandardScaler обучается только на train, а test не используется при выборе.
+
+Был произведён запуск моделей в docker-контейнере, проверка её работоспособности, версионирование и откат. 
+
+Чтобы сравнение стало содержательным и правило champion работало осмысленно, в train.py добавлена метрика val_log_loss, чувствительная к уверенности вероятностей, а в promote.py — лексикографическое правило: максимум val_f1_macro, затем минимум val_log_loss. Альтернативно можно перейти на 5-fold кросс-валидацию на dev-выборке и выбирать модель по среднему val_f1_macro с учётом стандартного отклонения. Оба варианта сохраняют главный принцип работы: выбор модели выполняется только по validation, а test используется один раз в evaluate.py после назначения champion.
+
+Для варианта 6 дополнительно изменены гиперпараметры шести запусков (C ∈ {0.01, 0.1, 1}, trees ∈ {100, 200, 300}, depth ∈ {2, 4, 6}) и правило champion. Это обеспечивает воспроизводимое сравнение, обоснованный выбор более простой модели при близких метриках и корректную передачу выбранной версии в экспорт и контейнер Docker.
 
 
 
