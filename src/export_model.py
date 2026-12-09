@@ -24,6 +24,7 @@ mlflow.sklearn.save_model(
     model,
     str(out),
     pip_requirements=Path("requirements.txt").read_text().splitlines(),
+    skops_trusted_types=["sklearn.tree._tree.Tree"],
 )
 
 d = load_wine(as_frame=True)

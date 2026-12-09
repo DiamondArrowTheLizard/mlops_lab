@@ -1,0 +1,15 @@
+channels:
+- conda-forge
+dependencies:
+- python=3.14.10
+- pip<=26.2.2
+- pip:
+  - mlflow
+  - scikit-learn
+  - pandas
+  - numpy
+  - matplotlib
+  - fastapi
+  - uvicorn[standard]
+  - pydantic
+name: mlflow-env

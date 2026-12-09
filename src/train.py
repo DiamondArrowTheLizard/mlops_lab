@@ -120,6 +120,7 @@ with mlflow.start_run(run_name=f"{a.algorithm}-experiment") as run:
         input_example=Xtrain.head(2),
         signature=infer_signature(Xtrain, model.predict(Xtrain)),
         pip_requirements=Path("requirements.txt").read_text().splitlines(),
+        skops_trusted_types=["sklearn.tree._tree.Tree"],
     )
 
     print(

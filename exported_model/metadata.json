@@ -1,0 +1,25 @@
+{
+  "name": "wine-classifier",
+  "version": "2",
+  "run_id": "b839d3a08b0b43829e34f4ce951ea8d7",
+  "features": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280/od315_of_diluted_wines",
+    "proline"
+  ],
+  "classes": [
+    "class_0",
+    "class_1",
+    "class_2"
+  ]
+}
